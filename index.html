@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rafa Carmona — entrepreneur, CEO & Founder of OI Digital Media.">
+  <title>Media Kit - Rafa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .audience-map-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,1.05fr);gap:28px;align-items:center;margin-top:28px}
+    .audience-note{font-size:11px;line-height:1.6;opacity:.68;margin-top:16px}
+    .interactive-map{position:relative;min-height:310px;padding:22px;border:1px solid rgba(221,177,109,.22);border-radius:18px;background:linear-gradient(145deg,rgba(18,50,74,.72),rgba(3,19,33,.96));overflow:hidden}
+    .map-heading{display:flex;justify-content:space-between;gap:12px;color:#DDB16D;font-size:10px;letter-spacing:.16em}
+    .map-heading span{opacity:.55;font-size:8px}
+    .world-map-svg{display:block;width:100%;height:auto;margin:16px auto 0;overflow:visible}
+    .map-marker-layer{position:absolute;inset:65px 22px 78px;pointer-events:none}
+    .map-land path{fill:rgba(247,247,247,.09);stroke:rgba(221,177,109,.25);stroke-width:1.2}
+    .map-marker{position:absolute;left:var(--x);top:var(--y);width:25px;height:25px;transform:translate(-50%,-50%);border:0;background:transparent;padding:0;cursor:pointer;color:#EABB64;z-index:2;pointer-events:auto}
+    .map-marker span{display:block;width:10px;height:10px;margin:auto;border-radius:50%;background:#EABB64;border:1.5px solid #fff0cf;box-shadow:0 0 5px rgba(234,187,100,.9)}
+    .map-marker:after{content:"";position:absolute;inset:0;border:1px solid rgba(234,187,100,.6);border-radius:50%;opacity:.7;transition:transform .25s,opacity .25s}
+    .map-marker:hover:after,.map-marker:focus-visible:after,.map-marker.is-active:after{transform:scale(1.45);opacity:1}
+    .map-marker:hover circle:first-child,.map-marker:focus-visible circle:first-child,.map-marker.is-active circle:first-child{fill:#fff0cf;filter:drop-shadow(0 0 9px #EABB64)}
+    .map-tooltip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:2px;padding:12px 14px;border:1px solid rgba(221,177,109,.24);border-radius:10px;background:rgba(3,19,33,.72)}
+    .map-tooltip-place{font-size:10px;letter-spacing:.1em;color:#F7F7F7;opacity:.75}
+    .map-tooltip-value{font-family:"Playfair Display",serif;font-size:27px;color:#EABB64}
+    .map-legend{margin-top:10px;text-align:center;font-size:8px;letter-spacing:.14em;color:rgba(247,247,247,.48)}
+    .audience-discovery{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:20px;padding:15px 18px;border:1px solid rgba(221,177,109,.18);border-radius:12px}
+    .audience-discovery span{font-size:9px;letter-spacing:.12em;color:#DDB16D}
+    .audience-discovery strong{font-family:"Playfair Display",serif;font-size:22px;color:#EABB64}
+    .audience-discovery p{font-size:11px;margin:0 18px 0 0;opacity:.72}
+    @media(max-width:760px){.audience-map-layout{grid-template-columns:1fr}.interactive-map{min-height:250px;padding:16px}.audience-discovery{gap:8px}.audience-discovery p{width:100%;margin:0 0 8px}}
+    @media(prefers-reduced-motion:reduce){.map-marker .marker-pulse{transition:none}}
+
+    /* PRESS MATERIALS + CONTACT */
+    .press-inner{max-width:1180px;margin:0 auto}
+    .press-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:30px}
+    .press-card{min-width:0;padding:22px;border:1px solid rgba(221,177,109,.24);border-radius:14px;background:rgba(3,19,33,.045)}
+    .press-card-icon{display:inline-flex;color:#B88743;font-size:11px;letter-spacing:.14em;margin-bottom:22px}
+    .press-card h3{font-size:13px;letter-spacing:.12em;margin:0 0 10px}
+    .press-card p{font-size:12px;line-height:1.65;margin:0 0 16px}
+    .press-status,.press-link{font-size:9px;letter-spacing:.12em;color:#A87938}
+    .press-pending{opacity:.72}
+    .contact-panel .eyebrow{color:#DDB16D}
+    .contact-panel{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;margin-top:28px;padding:34px;border-radius:16px;background:#031321;color:#F7F7F7}
+    .contact-copy h2{font-family:"Playfair Display",serif;font-size:clamp(28px,4vw,42px);line-height:1.05;margin:12px 0}
+    .contact-copy h2 em{color:#DDB16D}
+    .contact-copy>p:last-child{max-width:360px;font-size:12px;line-height:1.7;opacity:.75}
+    .contact-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .contact-item{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+    .contact-item>span{font-size:9px;letter-spacing:.14em;color:#DDB16D;margin-bottom:4px}
+    .contact-item a{font-size:12px;color:#F7F7F7;text-decoration:none;overflow-wrap:anywhere}
+    .contact-item a:hover{color:#DDB16D}
+    .project-logo-link{display:flex;align-items:center;justify-content:center;min-height:74px;margin-bottom:12px}
+    .project-logo-image{display:block;max-width:100%;width:180px;max-height:70px;object-fit:contain}
+    .is-pending{cursor:default;opacity:.6}
+    #download-media-kit,#download-media-kit-hero{cursor:pointer;font:inherit}
+    @media(max-width:1000px){
+      .press-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .contact-panel{grid-template-columns:1fr}
+    }
+    @media(max-width:760px){
+      .press-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:600px){
+      .press-grid{grid-template-columns:1fr}
+      .contact-panel{padding:24px 20px}
+      .contact-details{grid-template-columns:1fr}
+    }
+    @media print{
+      @page{size:A4;margin:12mm}
+      body{background:#fff!important;color:#111!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      .site-header,.menu-toggle,.main-nav,footer,.toast,.map-controls,#download-media-kit,#download-media-kit-hero{display:none!important}
+      .hero,.mission,.contact-panel,.press-card{break-inside:avoid}
+      section{break-inside:avoid-page}
+      .press-contact{display:block!important}
+      a{color:inherit!important;text-decoration:none!important}
+      .press-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="#home" aria-label="Rafa Carmona home">
+    <img src="assets/logo-RC.png" alt="RC - Rafa Carmona" class="brand-logo">
+  </a>
+
+  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="#about">ABOUT</a>
+    <a href="#trajectory">TRAJECTORY</a>
+    <a href="#mission">MISSION</a>
+    <a href="#expertise">EXPERTISE</a>
+    <a href="#audience">AUDIENCE</a>
+    <a href="#projects">PROJECTS</a>
+    <a class="nav-contact" href="#contact">CONTACT</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- 01 / HERO -->
+  <section class="hero" id="home">
+
+    <div class="hero-background"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-grid"></div>
+
+    <div class="hero-copy">
+      <p class="eyebrow">
+        <span></span> MEDIA KIT 2026
+      </p>
+
+      <h1>RAFA<br><em>CARMONA</em></h1>
+
+      <p class="hero-role">
+        CEO &amp; FOUNDER OF OI DIGITAL MEDIA
+      </p>
+
+      <p class="hero-intro">
+        Entrepreneur, creator and business leader at the
+        intersection of people, knowledge and technology.
+      </p>
+
+      <div class="hero-actions">
+        <a class="button button-gold" href="#contact">
+          INVITE RAFA TO SPEAK <span>↗</span>
+        </a>
+
+        <button class="button button-outline" type="button" id="download-media-kit-hero">
+          <span class="download-icon">↓</span>
+          DOWNLOAD MEDIA KIT
+        </button>
+      </div>
+    </div>
+
+    <aside class="hero-facts">
+
+      <div class="hero-fact">
+        <span class="fact-icon">⌖</span>
+        <p>
+          BASED IN<br>
+          <strong>LOS ANGELES, USA</strong>
+        </p>
+      </div>
+
+      <div class="hero-fact">
+        <span class="fact-icon">◷</span>
+        <p>
+          EXPERIENCE<br>
+          <strong>20+ YEARS</strong><br>
+          Marketing &amp; audiovisual
+        </p>
+      </div>
+
+      <div class="hero-fact">
+        <span class="fact-icon">◇</span>
+      <p>
+          EDUCATION<br>
+          <strong>UCLA &amp; FGV</strong><br>
+          Complementary education
+      </p>
+      </div>
+
+      <div class="hero-fact">
+        <span class="fact-icon">✳</span>
+        <p>
+          FOCUS<br>
+          <strong>LEADERSHIP</strong><br>
+          Business &amp; personal brand
+        </p>
+      </div>
+
+    </aside>
+  </section>
+
+  <!-- 02 / ABOUT -->
+  <section class="about section-pad" id="about">
+
+    <div class="about-content">
+
+      <div class="about-photo">
+        <img src="assets/fotorafa.png" alt="Rafa Carmona" loading="lazy">
+      </div>
+
+      <div class="about-info">
+
+        <div class="about-intro">
+
+
+          <h2>
+            MEET<br>
+            RAFA CARMONA<span>.</span>
+          </h2>
+
+          <p class="about-description">
+            Rafa Carmona is a Brazilian entrepreneur based in Los Angeles
+            and the CEO &amp; Founder of OI Digital Media, with over 20 years
+            of experience in marketing and audiovisual.
+          </p>
+
+          <p class="about-description">
+            With complementary education from UCLA and FGV, his
+            professional background brings together business,
+            multicultural leadership and Personal Brand.
+          </p>
+
+        </div>
+
+        <div class="about-highlights">
+
+          <article class="about-highlight">
+            <span class="about-number">20+</span>
+            <div>
+              <h3>YEARS OF EXPERIENCE</h3>
+              <p>Marketing & Audiovisual</p>
+            </div>
+          </article>
+
+          <article class="about-highlight">
+          <span class="about-number">CEO</span>         
+            <div>
+              <h3>CEO & FOUNDER</h3>
+              <p>OI Digital Media</p>
+            </div>
+          </article>
+
+          <article class="about-highlight">
+          <span class="about-number">UCLA</span>
+            <div>
+            <h3>COMPLEMENTARY EDUCATION</h3>
+              <p>UCLA & FGV</p>
+            </div>
+          </article>
+
+          <article class="about-highlight">
+            <span class="about-number">US</span>
+            <div>
+              <h3>BASED IN LOS ANGELES</h3>
+              <p>Brazilian entrepreneur with an international perspective</p>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / TRAJECTORY -->
+  <section class="trajectory section-pad" id="trajectory">
+
+    <div class="section-heading">
+      <div>
+        <h2>TRAJECTORY</h2>
+      </div>
+
+      <p>
+        A journey shaped by experience, entrepreneurship and an international vision.
+      </p>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-track"></div>
+
+      <article class="timeline-card">
+        <span class="timeline-dot"></span>
+        <p class="timeline-tag">THE BEGINNING</p>
+        <h3>MARKETING &amp;<br>AUDIOVISUAL</h3>
+        <p>
+          Building over 20 years of experience in marketing and audiovisual.
+        </p>
+      </article>
+
+      <article class="timeline-card">
+        <span class="timeline-dot"></span>
+        <p class="timeline-tag">ENTREPRENEURSHIP</p>
+        <h3>OI DIGITAL<br>MEDIA</h3>
+        <p>
+          Building and leading a company focused on the digital business landscape.
+        </p>
+      </article>
+
+      <article class="timeline-card">
+        <span class="timeline-dot"></span>
+        <p class="timeline-tag">GLOBAL PRESENCE</p>
+        <h3>BRAZIL &amp;<br>UNITED STATES</h3>
+        <p>
+          Expanding professional activities across different markets and cultures.
+        </p>
+      </article>
+
+      <article class="timeline-card">
+        <span class="timeline-dot"></span>
+        <p class="timeline-tag">TODAY</p>
+        <h3>LEADERSHIP &amp;<br>PERSONAL BRAND</h3>
+        <p>
+          Developing a professional presence shaped by multicultural leadership and business.
+        </p>
+      </article>
+
+      <span class="timeline-arrow">→</span>
+
+    </div>
+  </section>
+
+  <!-- 04 / MISSION -->
+  <section class="mission section-pad" id="mission">
+
+    <div class="mission-inner">
+
+      <div class="mission-kicker">
+        <p class="eyebrow dark">MY MISSION</p>
+        <span class="mission-kicker-line"></span>
+      </div>
+
+      <div class="mission-main">
+
+        <div class="mission-copy">
+
+          <h2>
+            TURN PEOPLE,<br>
+            KNOWLEDGE AND<br>
+            TECHNOLOGY INTO<br>
+            <em>GLOBAL OPPORTUNITIES.</em>
+          </h2>
+
+          <p class="mission-text">
+            I believe in the power of people, in continuous
+            learning and in technology as a driver to create
+            stronger leaders, brands and businesses across markets.
+          </p>
+
+        </div>
+
+        <div class="mission-visual-column">
+
+          <div class="mission-visual"></div>
+
+          <div class="mission-pillars">
+
+            <article class="mission-pillar">
+              <div class="pillar-icon">
+                <!-- Mantenha aqui o SVG PEOPLE que já recebeu -->
+              </div>
+              <div class="pillar-content">
+                <h3>PEOPLE</h3>
+                <p>Developing leaders and high-performance teams.</p>
+              </div>
+            </article>
+
+            <article class="mission-pillar">
+              <div class="pillar-icon">
+                <!-- Mantenha aqui o SVG KNOWLEDGE que já recebeu -->
+              </div>
+              <div class="pillar-content">
+                <h3>KNOWLEDGE</h3>
+                <p>Turning learning into practical opportunities.</p>
+              </div>
+            </article>
+
+            <article class="mission-pillar">
+              <div class="pillar-icon">
+                <!-- Mantenha aqui o SVG TECHNOLOGY que já recebeu -->
+              </div>
+              <div class="pillar-content">
+                <h3>TECHNOLOGY</h3>
+                <p>Creating solutions for a more connected and global world.</p>
+              </div>
+            </article>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+<section class="expertise-audience section-pad" id="expertise">
+
+  <div class="expertise">
+
+    <h2>AREAS OF <em>EXPERTISE</em></h2>
+
+    <div class="expertise-list">
+      <div><span>✳</span> LEADERSHIP &amp; EMOTIONAL INTELLIGENCE</div>
+      <div><span>◇</span> PERSONAL BRAND</div>
+      <div><span>▥</span> BUSINESS GROWTH &amp; ENTREPRENEURSHIP</div>
+      <div><span>▱</span> MARKETING &amp; AI</div>
+      <div><span>◎</span> MULTICULTURAL &amp; REMOTE TEAMS</div>
+      <div><span>⚽</span> BRAZILIAN SOCCER LEADERSHIP STYLE (BSLS)</div>
+    </div>
+
+  </div>
+
+  <div class="audience" id="audience">
+
+    <p class="eyebrow">04 / DIGITAL PRESENCE</p>
+    <h2>GLOBAL <em>AUDIENCE</em></h2>
+
+    <p class="audience-intro">
+      LinkedIn audience insights · Last available report: December 10, 2026.
+    </p>
+
+    <div class="social-stats">
+      <div>
+        <b>24,377</b>
+        <span>IMPRESSIONS</span>
+        <small>LAST 365 DAYS</small>
+      </div>
+
+      <div>
+        <b>10,061</b>
+        <span>MEMBERS REACHED</span>
+        <small>LAST 365 DAYS</small>
+      </div>
+
+      <div>
+        <b>+183%</b>
+        <span>IMPRESSIONS GROWTH</span>
+        <small>VS. PRIOR 365 DAYS</small>
+      </div>
+
+      <div>
+        <b>59%</b>
+        <span>OUT-OF-NETWORK</span>
+        <small>SHARE OF IMPRESSIONS</small>
+      </div>
+    </div>
+
+    <div class="audience-map-layout">
+
+      <div class="map-art interactive-map" aria-label="Interactive global audience map">
+
+        <div class="map-heading">
+          AUDIENCE MAP
+          <span>EXPLORE THE REGIONS</span>
+        </div>
+
+        <div class="map-scene">
+
+          <svg
+            class="world-map-svg"
+            viewBox="0 0 960 500"
+            role="img"
+            aria-label="World map showing nine audience metropolitan areas"
+          >
+
+            <defs>
+
+              <linearGradient id="mapLandGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#31516A"/>
+                <stop offset="100%" stop-color="#142E43"/>
+              </linearGradient>
+
+              <filter id="countryGlow" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feColorMatrix
+                  in="blur"
+                  type="matrix"
+                  values="
+                    1 0 0 0 0.86
+                    0 1 0 0 0.62
+                    0 0 1 0 0.25
+                    0 0 0 1 0"
+                  result="goldBlur"
+                />
+                <feMerge>
+                  <feMergeNode in="goldBlur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+
+              <filter id="markerGlow" x="-200%" y="-200%" width="500%" height="500%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+
+            </defs>
+
+            <rect width="960" height="500" fill="transparent"/>
+
+            <g class="map-grid-lines">
+              <path d="M0 125H960 M0 250H960 M0 375H960"/>
+              <path d="M160 0V500 M320 0V500 M480 0V500 M640 0V500 M800 0V500"/>
+            </g>
+
+            <g class="map-viewport">
+              <g class="map-country-layer"></g>
+              <g class="map-marker-layer"></g>
+            </g>
+
+          </svg>
+
+        </div>
+
+        <div class="map-controls">
+          <button type="button" class="map-zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" class="map-zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" class="map-reset" aria-label="Reset map">↺</button>
+        </div>
+
+        <div class="map-legend">
+          <span class="legend-dot"></span>
+          LINKEDIN AUDIENCE · TOP METROPOLITAN AREAS
+        </div>
+
+      </div>
+
+      <div class="map-tooltip" aria-live="polite">
+        <div>
+          <span class="map-tooltip-place">EXPLORE THE MAP</span>
+          <p class="map-tooltip-description">
+            Select a highlighted location to discover its audience data.
+          </p>
+        </div>
+
+        <strong class="map-tooltip-value">—</strong>
+      </div>
+
+    </div>
+
+    <div class="audience-discovery">
+      <span>DISCOVERY</span>
+      <strong>59%</strong>
+      <p>of impressions came from outside Rafa's network.</p>
+
+      <span>IN-NETWORK</span>
+      <strong>41%</strong>
+      <p>of impressions came from followers and connections.</p>
+    </div>
+
+  </div>
+
+  <style>
+    /* =====================================
+       AUDIENCE MAP - REAL GEOGRAPHIC SVG
+    ===================================== */
+
+    .audience-map-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 1.05fr);
+      gap: 28px;
+      align-items: center;
+      margin-top: 28px;
+    }
+
+    .interactive-map {
+      position: relative;
+      min-width: 0;
+      min-height: 390px;
+      padding: 22px;
+      border: 1px solid rgba(221,177,109,.22);
+      border-radius: 18px;
+      background:
+        radial-gradient(ellipse at 48% 48%, rgba(35,75,99,.38), transparent 70%),
+        linear-gradient(145deg, rgba(18,50,74,.85), rgba(3,19,33,.98));
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .map-heading {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: #DDB16D;
+      font-size: 10px;
+      letter-spacing: .16em;
+    }
+
+    .map-heading span {
+      opacity: .55;
+      font-size: 8px;
+    }
+
+    .map-scene {
+      position: absolute;
+      inset: 65px 16px 65px;
+      overflow: hidden;
+      cursor: grab;
+    }
+
+    .world-map-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      touch-action: pan-y;
+    }
+
+    .map-grid-lines {
+      fill: none;
+      stroke: rgba(221,177,109,.075);
+      stroke-width: .8;
+      stroke-dasharray: 3 7;
+      pointer-events: none;
+    }
+
+    .map-country {
+      fill: url(#mapLandGradient);
+      stroke: rgba(221,177,109,.34);
+      stroke-width: .75;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+      transition:
+        fill .3s ease,
+        stroke .3s ease,
+        filter .3s ease;
+    }
+
+    .map-country.is-highlighted {
+      fill: #B8894D;
+      stroke: #F3D49B;
+      stroke-width: 1.5;
+      filter: url(#countryGlow);
+    }
+
+    .map-marker {
+      cursor: pointer;
+      outline: none;
+    }
+
+    .map-marker .marker-halo {
+      fill: rgba(234,187,100,.13);
+      stroke: rgba(234,187,100,.7);
+      stroke-width: 1;
+      transition: r .25s ease, opacity .25s ease;
+    }
+
+    .map-marker .marker-core {
+      fill: #EABB64;
+      stroke: #FFF0CF;
+      stroke-width: 1.5;
+      filter: url(#markerGlow);
+    }
+
+    .map-marker:hover .marker-halo,
+    .map-marker:focus .marker-halo,
+    .map-marker.is-active .marker-halo {
+      r: 12;
+      fill: rgba(234,187,100,.25);
+      stroke: #F3D49B;
+    }
+
+    .map-marker:hover .marker-core,
+    .map-marker:focus .marker-core,
+    .map-marker.is-active .marker-core {
+      r: 5;
+    }
+
+    .map-marker .marker-label {
+      fill: #F3D49B;
+      font-family: Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .04em;
+      paint-order: stroke;
+      stroke: #071B2B;
+      stroke-width: 3px;
+      stroke-linejoin: round;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s ease;
+    }
+
+    .map-marker:hover .marker-label,
+    .map-marker:focus .marker-label,
+    .map-marker.is-active .marker-label {
+      opacity: 1;
+    }
+
+    .map-controls {
+      position: absolute;
+      right: 18px;
+      bottom: 52px;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .map-controls button {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid rgba(221,177,109,.38);
+      border-radius: 7px;
+      background: rgba(3,19,33,.88);
+      color: #EABB64;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease;
+    }
+
+    .map-controls button:hover {
+      background: #DDB16D;
+      color: #031321;
+    }
+
+    .map-legend {
+      position: absolute;
+      bottom: 20px;
+      left: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 8px;
+      letter-spacing: .12em;
+      color: rgba(247,247,247,.5);
+    }
+
+    .legend-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #EABB64;
+      box-shadow: 0 0 7px #EABB64;
+    }
+
+    .map-tooltip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 105px;
+      margin-top: 2px;
+      padding: 18px 20px;
+      border: 1px solid rgba(221,177,109,.24);
+      border-radius: 10px;
+      background: rgba(3,19,33,.72);
+    }
+
+    .map-tooltip-place {
+      display: block;
+      font-size: 10px;
+      letter-spacing: .1em;
+      color: #F7F7F7;
+      opacity: .75;
+    }
+
+    .map-tooltip-description {
+      max-width: 330px;
+      margin: 8px 0 0;
+      font-size: 11px;
+      line-height: 1.6;
+      color: rgba(247,247,247,.65);
+    }
+
+    .map-tooltip-value {
+      flex-shrink: 0;
+      font-family: "Playfair Display", serif;
+      font-size: 32px;
+      color: #EABB64;
+    }
+
+    .audience-discovery {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding: 15px 18px;
+      border: 1px solid rgba(221,177,109,.18);
+      border-radius: 12px;
+    }
+
+    .audience-discovery span {
+      font-size: 9px;
+      letter-spacing: .12em;
+      color: #DDB16D;
+    }
+
+    .audience-discovery strong {
+      font-family: "Playfair Display", serif;
+      font-size: 22px;
+      color: #EABB64;
+    }
+
+    .audience-discovery p {
+      font-size: 11px;
+      margin: 0 18px 0 0;
+      opacity: .72;
+    }
+
+    @media(max-width:760px) {
+      .audience-map-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .interactive-map {
+        min-height: 320px;
+        padding: 16px;
+      }
+
+      .map-scene {
+        inset: 62px 8px 60px;
+      }
+
+      .map-legend {
+        left: 16px;
+        font-size: 7px;
+      }
+
+      .audience-discovery {
+        gap: 8px;
+      }
+
+      .audience-discovery p {
+        width: 100%;
+        margin: 0 0 8px;
+      }
+    }
+
+    @media(max-width:420px) {
+      .interactive-map {
+        min-height: 270px;
+      }
+
+      .map-heading span {
+        font-size: 7px;
+      }
+
+      .map-tooltip {
+        padding: 14px;
+      }
+
+      .map-tooltip-value {
+        font-size: 27px;
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      .map-country,
+      .map-marker,
+      .map-marker .marker-halo,
+      .map-marker .marker-core {
+        transition: none !important;
+      }
+    }
+  </style>
+
+  <script>
+    (() => {
+      const section = document.querySelector("#expertise");
+      if (!section || section.dataset.svgMapInitialized === "true") return;
+
+      section.dataset.svgMapInitialized = "true";
+
+      const map = section.querySelector(".interactive-map");
+      const svg = map?.querySelector(".world-map-svg");
+      const countryLayer = map?.querySelector(".map-country-layer");
+      const markerLayer = map?.querySelector(".map-marker-layer");
+
+      if (!map || !svg || !countryLayer || !markerLayer) return;
+
+      const tooltipPlace = section.querySelector(".map-tooltip-place");
+      const tooltipDescription = section.querySelector(".map-tooltip-description");
+      const tooltipValue = section.querySelector(".map-tooltip-value");
+
+      const NS = "http://www.w3.org/2000/svg";
+
+      const regions = [
+        {
+          name: "Greater São Paulo Area",
+          value: "14%",
+          country: "76",
+          countryName: "Brazil",
+          lat: -23.5505,
+          lon: -46.6333,
+          dx: 12,
+          dy: 15
+        },
+        {
+          name: "Lisbon Metropolitan Area",
+          value: "3%",
+          country: "620",
+          countryName: "Portugal",
+          lat: 38.7223,
+          lon: -9.1393,
+          dx: -12,
+          dy: -12
+        },
+        {
+          name: "Greater Rio de Janeiro",
+          value: "2%",
+          country: "76",
+          countryName: "Brazil",
+          lat: -22.9068,
+          lon: -43.1729,
+          dx: 12,
+          dy: 17
+        },
+        {
+          name: "New York City Metropolitan Area",
+          value: "2%",
+          country: "840",
+          countryName: "United States",
+          lat: 40.7128,
+          lon: -74.0060,
+          dx: 12,
+          dy: -12
+        },
+        {
+          name: "Los Angeles Metropolitan Area",
+          value: "1%",
+          country: "840",
+          countryName: "United States",
+          lat: 34.0522,
+          lon: -118.2437,
+          dx: -12,
+          dy: 17
+        },
+        {
+          name: "Greater Delhi Area",
+          value: "1%",
+          country: "356",
+          countryName: "India",
+          lat: 28.6139,
+          lon: 77.2090,
+          dx: 12,
+          dy: -12
+        },
+        {
+          name: "Greater Belo Horizonte",
+          value: "1%",
+          country: "76",
+          countryName: "Brazil",
+          lat: -19.9167,
+          lon: -43.9345,
+          dx: 12,
+          dy: -12
+        },
+        {
+          name: "Greater Campinas",
+          value: "1%",
+          country: "76",
+          countryName: "Brazil",
+          lat: -22.9056,
+          lon: -47.0608,
+          dx: -12,
+          dy: 29
+        },
+        {
+          name: "London Area",
+          value: "1%",
+          country: "826",
+          countryName: "United Kingdom",
+          lat: 51.5072,
+          lon: -0.1276,
+          dx: 12,
+          dy: -12
+        }
+      ];
+
+      let projection;
+      let geoPath;
+      let activeRegion = null;
+      let zoom = 1;
+
+      function svgElement(tag, attributes = {}) {
+        const element = document.createElementNS(NS, tag);
+
+        Object.entries(attributes).forEach(([key, value]) => {
+          element.setAttribute(key, value);
+        });
+
+        return element;
+      }
+
+      function selectRegion(region, marker) {
+        activeRegion = region;
+
+        countryLayer.querySelectorAll(".map-country").forEach(country => {
+          country.classList.toggle(
+            "is-highlighted",
+            country.dataset.countryId === region.country
+          );
+        });
+
+        markerLayer.querySelectorAll(".map-marker").forEach(item => {
+          item.classList.toggle("is-active", item === marker);
+          item.setAttribute(
+            "aria-pressed",
+            String(item === marker)
+          );
+        });
+
+        if (tooltipPlace) tooltipPlace.textContent = region.name;
+        if (tooltipDescription) {
+          tooltipDescription.textContent =
+            `Audience share in ${region.name}, ${region.countryName}.`;
+        }
+        if (tooltipValue) tooltipValue.textContent = region.value;
+      }
+
+      function createMarker(region) {
+        const coordinates = projection([region.lon, region.lat]);
+        if (!coordinates) return;
+
+        const [x, y] = coordinates;
+
+        const marker = svgElement("g", {
+          class: "map-marker",
+          tabindex: "0",
+          role: "button",
+          "aria-label": `${region.name}: ${region.value}`,
+          "aria-pressed": "false"
+        });
+
+        const halo = svgElement("circle", {
+          class: "marker-halo",
+          cx: x,
+          cy: y,
+          r: 7
+        });
+
+        const core = svgElement("circle", {
+          class: "marker-core",
+          cx: x,
+          cy: y,
+          r: 3.5
+        });
+
+        const label = svgElement("text", {
+          class: "marker-label",
+          x: x + region.dx,
+          y: y + region.dy,
+          "text-anchor": region.dx < 0 ? "end" : "start"
+        });
+
+        label.textContent = region.name;
+
+        marker.append(halo, core, label);
+
+        marker.addEventListener("click", () => {
+          selectRegion(region, marker);
+        });
+
+        marker.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            selectRegion(region, marker);
+          }
+        });
+
+        marker.addEventListener("mouseenter", () => {
+          marker.classList.add("is-active");
+        });
+
+        marker.addEventListener("mouseleave", () => {
+          if (activeRegion !== region) {
+            marker.classList.remove("is-active");
+          }
+        });
+
+        markerLayer.appendChild(marker);
+
+        return marker;
+      }
+
+      function loadScript(src) {
+        return new Promise((resolve, reject) => {
+          const existing = document.querySelector(`script[src="${src}"]`);
+
+          if (existing) {
+            if (existing.dataset.loaded === "true") {
+              resolve();
+            } else {
+              existing.addEventListener("load", resolve, { once: true });
+              existing.addEventListener("error", reject, { once: true });
+            }
+            return;
+          }
+
+          const script = document.createElement("script");
+          script.src = src;
+          script.async = true;
+
+          script.onload = () => {
+            script.dataset.loaded = "true";
+            resolve();
+          };
+
+          script.onerror = reject;
+          document.head.appendChild(script);
+        });
+      }
+
+      async function buildMap() {
+        try {
+          await loadScript(
+            "https://cdn.jsdelivr.net/npm/d3-geo@3/dist/d3-geo.min.js"
+          );
+
+          await loadScript(
+            "https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"
+          );
+
+          const response = await fetch(
+            "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json"
+          );
+
+          if (!response.ok) {
+            throw new Error("Unable to load world map data.");
+          }
+
+          const topology = await response.json();
+
+          const countries = topojson.feature(
+            topology,
+            topology.objects.countries
+          );
+
+          projection = d3.geoNaturalEarth1()
+            .fitExtent([[8, 8], [952, 492]], countries);
+
+          geoPath = d3.geoPath(projection);
+
+          countries.features.forEach(feature => {
+            const country = svgElement("path", {
+              d: geoPath(feature),
+              class: "map-country"
+            });
+
+            country.dataset.countryId = String(feature.id);
+            countryLayer.appendChild(country);
+          });
+
+          const markerElements = regions.map(createMarker);
+
+          // Seleciona inicialmente a região com maior participação.
+          const firstRegion = regions[0];
+          const firstMarker = markerElements[0];
+
+          if (firstRegion && firstMarker) {
+            selectRegion(firstRegion, firstMarker);
+          }
+
+        } catch (error) {
+          console.error("Audience map could not be loaded:", error);
+
+          if (tooltipPlace) {
+            tooltipPlace.textContent = "MAP UNAVAILABLE";
+          }
+
+          if (tooltipDescription) {
+            tooltipDescription.textContent =
+              "The geographic map could not be loaded. Please check your internet connection.";
+          }
+        }
+      }
+
+      // Zoom por enquadramento do SVG.
+      const initialViewBox = [0, 0, 960, 500];
+      let viewBox = [...initialViewBox];
+
+      function updateViewBox() {
+        svg.setAttribute("viewBox", viewBox.join(" "));
+      }
+
+      function changeZoom(factor) {
+        const nextZoom = Math.max(1, Math.min(3, zoom * factor));
+
+        const centerX = viewBox[0] + viewBox[2] / 2;
+        const centerY = viewBox[1] + viewBox[3] / 2;
+
+        zoom = nextZoom;
+
+        const width = initialViewBox[2] / zoom;
+        const height = initialViewBox[3] / zoom;
+
+        viewBox = [
+          centerX - width / 2,
+          centerY - height / 2,
+          width,
+          height
+        ];
+
+        // Mantém o enquadramento dentro da área original.
+        viewBox[0] = Math.max(0, Math.min(960 - width, viewBox[0]));
+        viewBox[1] = Math.max(0, Math.min(500 - height, viewBox[1]));
+
+        updateViewBox();
+      }
+
+      map.querySelector(".map-zoom-in")?.addEventListener("click", () => {
+        changeZoom(1.25);
+      });
+
+      map.querySelector(".map-zoom-out")?.addEventListener("click", () => {
+        changeZoom(0.8);
+      });
+
+      map.querySelector(".map-reset")?.addEventListener("click", () => {
+        zoom = 1;
+        viewBox = [...initialViewBox];
+        updateViewBox();
+      });
+
+      buildMap();
+
+    })();
+  </script>
+
+</section>
+
+
+<!-- 06 / THE ECOSYSTEM -->
+<section class="projects section-pad" id="projects">
+
+  <div class="section-heading">
+    <div>
+      <h2>BRANDS &amp; PROJECTS</h2>
+    </div>
+
+    <p>A connected ecosystem of content, business and leadership.</p>
+  </div>
+
+  <div class="project-grid">
+
+    <!-- OI DIGITAL MEDIA E RCX -->
+    <div class="project-brands-column">
+
+      <article class="project-card project-card-logo">
+        <a
+          class="project-logo-link logo-oi-link"
+          href="#"
+          data-brand-link="oi"
+          aria-label="Visit OI Digital Media official website"
+        >
+          <img
+            class="project-logo-image logo-oi"
+            src="assets/logo-oi.png"
+            alt="OI Digital Media logo"
+          >
+        </a>
+      </article>
+
+      <article class="project-card project-card-logo">
+        <a
+          class="project-logo-link logo-rcx-link"
+          href="#"
+          data-brand-link="rcx"
+          aria-label="Visit RCX official website"
+        >
+          <img
+            class="project-logo-image logo-rcx"
+            src="assets/logo-rcx.png"
+            alt="RCX logo"
+          >
+        </a>
+      </article>
+
+    </div>
+
+    <!-- BSLS -->
+    <article class="project-card project-card-bsls">
+
+      <a
+        class="project-logo-link bsls-image-link"
+        href="#"
+        data-brand-link="bsls"
+        aria-label="Visit BSLS official website"
+      >
+        <img
+          class="project-logo-image imagem-bsls"
+          src="assets/LOGO- bsls.png"
+          alt="BSLS - Brazilian Soccer Leadership Style logo"
+        >
+      </a>
+
+      <h3>BSLS</h3>
+
+      <p>Brazilian Soccer Leadership Style</p>
+
+      <small>
+        Leadership and management insights inspired by soccer.
+      </small>
+
+    </article>
+
+  </div>
+
+</section>
+
+
+
+
+<!-- 07 / PRESS + CONTACT -->
+<section class="press-contact section-pad" id="press">
+
+  <div class="press-inner">
+
+    <!-- LAYOUT PRINCIPAL -->
+    <div class="press-layout">
+
+      <!-- =================================
+           LADO ESQUERDO / PRESS MATERIALS
+      ================================== -->
+      <div class="press-content">
+
+        <!-- TÍTULO E DESCRIÇÃO -->
+        <div class="section-heading">
+
+          <div>
+            <h2>PRESS <em>MATERIALS</em></h2>
+          </div>
+
+          <p>
+            Official resources for interviews, events,
+            media opportunities and partnerships.
+          </p>
+
+        </div>
+
+
+        <!-- MATERIAIS DE IMPRENSA -->
+        <div class="press-grid">
+
+          <!-- SHORT BIO -->
+          <article class="press-card">
+
+            <span class="press-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <path d="M8 3h11l7 7v19H8z"/>
+                <path d="M19 3v8h7M12 17h10M12 22h10"/>
+              </svg>
+            </span>
+
+            <h3>SHORT BIO</h3>
+
+            <p class="press-pending">
+              Official short biography in English coming soon.
+            </p>
+
+            <span class="press-status">BIO PENDING</span>
+
+          </article>
+
+
+          <!-- FULL BIO -->
+          <article class="press-card">
+
+            <span class="press-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <path d="M8 3h11l7 7v19H8z"/>
+                <path d="M19 3v8h7M12 16h10M12 21h10M12 26h7"/>
+              </svg>
+            </span>
+
+            <h3>FULL BIO</h3>
+
+            <p class="press-pending">
+              Complete official biography in English coming soon.
+            </p>
+
+            <span class="press-status">BIO PENDING</span>
+
+          </article>
+
+
+          <!-- OFFICIAL PHOTOS -->
+          <article class="press-card">
+
+            <span class="press-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <rect x="3" y="5" width="26" height="22" rx="2"/>
+                <circle cx="11" cy="12" r="2.5"/>
+                <path d="M4 24l8-8 5 5 5-7 6 7"/>
+              </svg>
+            </span>
+
+            <h3>OFFICIAL PHOTOS</h3>
+
+            <p>
+              Selected official press photos of Rafa Carmona.
+            </p>
+
+            <a
+              class="press-link is-pending"
+              href="#"
+              data-material-link="photos"
+              aria-disabled="true"
+            >
+              PHOTOS COMING SOON
+            </a>
+
+          </article>
+
+
+          <!-- BRAND LOGOS -->
+          <article class="press-card">
+
+            <span class="press-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <path d="M16 3L27 9 16 15 5 9z"/>
+                <path d="M5 14l11 6 11-6M5 19l11 6 11-6M5 24l11 6 11-6"/>
+              </svg>
+            </span>
+
+            <h3>BRAND LOGOS</h3>
+
+            <p>
+              Official logo files for OI Digital Media and RCX.
+            </p>
+
+            <a
+              class="press-link is-pending"
+              href="#"
+              data-material-link="logos"
+              aria-disabled="true"
+            >
+              LOGOS COMING SOON
+            </a>
+
+          </article>
+
+
+          <!-- MEDIA KIT PDF -->
+          <article class="press-card">
+
+            <span class="press-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32">
+                <path d="M16 3v17M9 13l7 7 7-7"/>
+                <path d="M5 21v7h22v-7"/>
+              </svg>
+            </span>
+
+            <h3>MEDIA KIT (PDF)</h3>
+
+            <p>
+              Download the Media Kit as a PDF for easy sharing.
+            </p>
+
+            <button
+              class="press-link"
+              type="button"
+              id="download-media-kit"
+            >
+              DOWNLOAD PDF ↓
+            </button>
+
+          </article>
+
+        </div>
+
+      </div>
+
+
+      <!-- =================================
+           LADO DIREITO / LET'S CONNECT
+      ================================== -->
+      <div class="contact-panel" id="contact">
+
+        <!-- APRESENTAÇÃO -->
+        <div class="contact-copy">
+
+          <p class="eyebrow">LET'S CONNECT</p>
+
+          <h2>
+            LET'S BUILD<br>
+            <em>WHAT'S NEXT.</em>
+          </h2>
+
+          <p>
+            For interview requests, event appearances,
+            podcast invitations, partnerships and other
+            professional opportunities.
+          </p>
+
+        </div>
+
+
+        <!-- DETALHES DE CONTATO -->
+        <div class="contact-details">
+
+          <!-- PR CONTACT -->
+          <div class="contact-item">
+
+            <span>PR CONTACT</span>
+
+            <a href="mailto:pr@oidigitalmedia.com">
+              Gabriela | PR — Rafa Carmona
+            </a>
+
+            <a href="mailto:pr@oidigitalmedia.com">
+              pr@oidigitalmedia.com
+            </a>
+
+          </div>
+
+
+          <!-- OFFICIAL CHANNELS -->
+          <div class="contact-item">
+
+            <span>OFFICIAL CHANNELS</span>
+
+            <a
+              href="#"
+              data-social-link="instagram"
+              aria-disabled="true"
+            >
+              Instagram (BR)
+            </a>
+
+            <a
+              href="#"
+              data-social-link="linkedin"
+              aria-disabled="true"
+            >
+              LinkedIn
+            </a>
+
+            <a
+              href="#"
+              data-social-link="tiktok"
+              aria-disabled="true"
+            >
+              TikTok (US)
+            </a>
+
+            <a
+              href="#"
+              data-social-link="youtube"
+              aria-disabled="true"
+            >
+              YouTube
+            </a>
+
+          </div>
+
+
+          <!-- OI DIGITAL MEDIA -->
+          <div class="contact-item">
+
+            <span>OI DIGITAL MEDIA</span>
+
+            <a
+              href="#"
+              data-brand-link="oi"
+              aria-disabled="true"
+            >
+              Official website
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+
+<!-- ==============================
+     FOOTER
+============================== -->
+
+<footer>
+
+  <a class="brand" href="#home">
+
+  </a>
+
+  <p>
+    © 2026 RAFA CARMONA. ALL RIGHTS RESERVED.
+  </p>
+
+
+</footer>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+  // Add the confirmed official URLs here when the PR team sends them.
+  const MEDIA_KIT_LINKS = {
+    oi: "",
+    rcx: "",
+    instagram: "",
+    linkedin: "",
+    tiktok: "",
+    youtube: "",
+    photos: "",
+    logos: ""
+  };
+
+  document.querySelectorAll("[data-brand-link], [data-social-link], [data-material-link]").forEach(link => {
+    const key = link.dataset.brandLink || link.dataset.socialLink || link.dataset.materialLink;
+    const url = MEDIA_KIT_LINKS[key];
+
+    if (url) {
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.removeAttribute("aria-disabled");
+      link.classList.remove("is-pending");
+    } else {
+      link.addEventListener("click", event => event.preventDefault());
+      link.classList.add("is-pending");
+      link.setAttribute("aria-disabled", "true");
+    }
+  });
+
+  document.querySelectorAll("#download-media-kit, #download-media-kit-hero").forEach(button => {
+    button.addEventListener("click", () => window.print());
+  });
+</script>
+
+<script>
+  (() => {
+    const map = document.querySelector(".interactive-map");
+    if (!map) return;
+
+    const markers = [...map.querySelectorAll(".map-marker")];
+    const place = map.querySelector(".map-tooltip-place");
+    const value = map.querySelector(".map-tooltip-value");
+    const description = map.querySelector(".map-tooltip-description");
+
+    function activate(marker) {
+      markers.forEach(item => {
+        item.classList.toggle("is-active", item === marker);
+      });
+
+      place.textContent = marker.dataset.place;
+      value.textContent = marker.dataset.value;
+      if (description && marker.dataset.description) {
+        description.textContent = marker.dataset.description;
+      }
+    }
+
+    markers.forEach(marker => {
+      marker.addEventListener("mouseenter", () => activate(marker));
+      marker.addEventListener("focus", () => activate(marker));
+      marker.addEventListener("click", () => activate(marker));
+    });
+
+    if (markers.length) activate(markers[0]);
+  })();
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
