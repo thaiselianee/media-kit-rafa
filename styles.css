@@ -1771,6 +1771,44 @@ section {
 
 
 /* =================================
+   DESCRIÇÃO BSLS
+================================= */
+
+.project-card-bsls {
+    justify-content: flex-start;
+    align-items: stretch;
+    height: 100%;
+}
+
+.project-card-bsls .bsls-image-link {
+    flex: 0 0 105px;
+    min-height: 105px;
+}
+
+.bsls-description {
+    width: 100%;
+    margin-top: 5px;
+    padding-top: 13px;
+    border-top: 1px solid rgba(221, 177, 109, .28);
+    box-sizing: border-box;
+}
+
+.bsls-description p {
+    margin: 0 0 11px;
+    color: rgba(247, 247, 247, .78);
+    font-size: 12px;
+    line-height: 1.65;
+    text-align: left;
+    letter-spacing: .005em;
+}
+
+.bsls-description p:last-child {
+    margin-bottom: 0;
+}
+
+
+
+/* =================================
    PRESS + CONTACT
 ================================= */
 
@@ -2456,6 +2494,24 @@ footer>p {
     .imagem-bsls {
         transform: scale(2.4);
     }
+
+
+/* DESCRIÇÃO BSLS */
+.project-card-bsls .bsls-image-link {
+    flex-basis: 95px;
+    min-height: 95px;
+}
+
+.bsls-description {
+    margin-top: 3px;
+    padding-top: 11px;
+}
+
+.bsls-description p {
+    font-size: 9px;
+    line-height: 1.6;
+}
+
 
     /* PRESS + CONTACT */
 
@@ -3146,6 +3202,32 @@ footer>p {
         font-size: 12px;
     }
 
+
+/* DESCRIÇÃO BSLS */
+.project-card-bsls {
+    height: auto;
+    min-height: 0;
+    padding: 18px 16px;
+}
+
+.project-card-bsls .bsls-image-link {
+    flex-basis: 115px;
+    min-height: 115px;
+}
+
+.bsls-description {
+    margin-top: 5px;
+    padding-top: 14px;
+}
+
+.bsls-description p {
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: left;
+    color: rgba(247, 247, 247, .82);
+}
+
+
     /* PRESS + CONTACT */
 
     .press-contact {
@@ -3559,6 +3641,27 @@ footer>p {
     .project-card-bsls small {
         font-size: 11px;
     }
+
+
+    /* DESCRIÇÃO BSLS */
+    .project-card-bsls {
+        padding: 15px 12px;
+    }
+
+    .project-card-bsls .bsls-image-link {
+        flex-basis: 100px;
+        min-height: 100px;
+    }
+
+    .bsls-description {
+        padding-top: 12px;
+    }
+
+    .bsls-description p {
+        font-size: 12px;
+        line-height: 1.65;
+    }
+
 
     /* PRESS + CONTACT */
 
